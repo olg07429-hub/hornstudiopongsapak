@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>French Horn Pedagogy & Resource Portal | ศูนย์รวมสื่อการสอนและวิจัยเฟรนช์ฮอร์น</title>
+  
+  <!-- Google Fonts: Prompt / Noto Sans Thai & Cormorant Garamond for Classical Elegance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060D1A',
+              900: '#0B162C',
+              800: '#132447',
+              700: '#1D3566',
+              600: '#2A4B8D',
+              50:  '#F0F4FA',
+            },
+            brass: {
+              600: '#9A701E',
+              500: '#C59B27',
+              400: '#D9B343',
+              300: '#EAD07D',
+              100: '#FAF3DC',
+              50:  '#FDFBF2',
+            },
+            ivory: '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Thai"', '"Prompt"', 'sans-serif'],
+            display: ['"Prompt"', '"Noto Sans Thai"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+          boxShadow: {
+            'card': '0 4px 24px -4px rgba(11, 22, 44, 0.06), 0 1px 4px -1px rgba(11, 22, 44, 0.04)',
+            'card-hover': '0 16px 36px -8px rgba(11, 22, 44, 0.14), 0 4px 12px -2px rgba(197, 155, 39, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAFAFA;
+      color: #0B162C;
+      font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+    }
+
+    /* Subtle classical staff-line hero pattern */
+    .musical-grid {
+      background-image: 
+        radial-gradient(circle at 85% 20%, rgba(197, 155, 39, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(42, 75, 141, 0.35) 0%, transparent 50%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px,
+          transparent 16px
+        );
+    }
+
+    .brass-gradient {
+      background: linear-gradient(135deg, #C59B27 0%, #DFBC52 50%, #A8801A 100%);
+    }
+
+    .navy-gradient {
+      background: linear-gradient(135deg, #081122 0%, #102040 60%, #172D56 100%);
+    }
+
+    /* Hide scrollbar for horizontal nav tabs on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal Backdrop Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    .animate-slide-up {
+      animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-brass-300 selection:text-navy-900">
+
+  <!-- Top Academic Header Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+        <!-- Brand / Academy Identity -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchCategory('all')">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl navy-gradient flex items-center justify-center border border-brass-500/40 shadow-sm shrink-0">
+            <!-- Custom French Horn SVG Icon -->
+            <svg class="w-6 h-6 text-brass-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="13" r="6" />
+              <circle cx="12" cy="13" r="3" />
+              <path d="M18 13c0-4.5-3-8-8-8H5" />
+              <path d="M3 3l2 2-2 2" />
+              <path d="M16.5 17.5c1.5 1.5 3.5 2.5 5.5 2.5v-5c-2 0-3.5 1-4.5 2" />
+              <path d="M10 10v6M12 10v6M14 10v6" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-serif italic text-brass-600 text-xs sm:text-sm font-semibold tracking-wider uppercase">Pongsapak Horn Studio</span>
+              <span class="hidden md:inline-block px-2 py-0.5 text-[10px] font-semibold bg-navy-50 text-navy-800 rounded-full border border-navy-700/10">Pedagogy Archive</span>
+            </div>
+            <h1 class="font-display font-bold text-navy-900 text-base sm:text-lg leading-tight tracking-tight">
+              French Horn Pedagogy & Resource Portal
+            </h1>
+          </div>
+        </div>
+
+        <!-- Desktop Real-Time Search & Drive Folder Link -->
+        <div class="flex items-center gap-3 flex-1 max-w-md justify-end">
+          <div class="relative w-full hidden sm:block">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input 
+              type="text" 
+              id="desktopSearchInput"
+              placeholder="ค้นหาหนังสือ, แบบฝึกหัด, บทความ, เทคนิค..." 
+              oninput="handleSearch(this.value)"
+              class="w-full pl-10 pr-9 py-2 bg-slate-100/80 hover:bg-slate-100 focus:bg-white text-sm text-navy-900 placeholder-slate-400 rounded-xl border border-slate-200 focus:border-brass-500 focus:ring-2 focus:ring-brass-500/20 outline-hidden transition-all"
+            />
+            <button id="clearSearchDesktop" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900 p-0.5">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <a 
+            href="https://drive.google.com/drive/folders/1JcOxKw8AKKObH_qYBz6MJtNz2_UZLwFi" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-medium transition-all shadow-xs hover:shadow-md shrink-0 border border-navy-700"
+            title="เปิดโฟลเดอร์หลักบน Google Drive"
+          >
+            <i data-lucide="folder-open" class="w-4 h-4 text-brass-400"></i>
+            <span class="hidden md:inline">Google Drive หลัก</span>
+            <span class="md:hidden">Drive</span>
+          </a>
+
+          <button
+            type="button"
+            onclick="openVercelGuideModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brass-50 hover:bg-brass-100 text-navy-900 hover:text-navy-950 text-xs sm:text-sm font-semibold transition-all border border-brass-400/70 shrink-0"
+            title="คู่มือการนำไฟล์ index.html ขึ้น Vercel"
+          >
+            <i data-lucide="rocket" class="w-4 h-4 text-brass-600"></i>
+            <span class="hidden lg:inline">Deploy Vercel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (5 Main Categories + Overview) -->
+      <nav aria-label="หมวดหมู่สื่อการสอน" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-2.5 border-t border-slate-100">
+        <button onclick="switchCategory('all')" data-tab="all" class="nav-tab active inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="layout-grid" class="w-4 h-4"></i>
+          <span>ภาพรวมทั้งหมด</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full bg-white/20">17</span>
+        </button>
+
+        <button onclick="switchCategory('books')" data-tab="books" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>1. หนังสือ</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full">3</span>
+        </button>
+
+        <button onclick="switchCategory('etudes')" data-tab="etudes" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="music" class="w-4 h-4"></i>
+          <span>2. แบบฝึกหัด</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full">3</span>
+        </button>
+
+        <button onclick="switchCategory('videos')" data-tab="videos" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>3. วิดีโอ</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full">3</span>
+        </button>
+
+        <button onclick="switchCategory('research')" data-tab="research" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>4. บทความวิจัย</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full">3</span>
+        </button>
+
+        <button onclick="switchCategory('players')" data-tab="players" class="nav-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-all">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>5. นักดนตรี</span>
+          <span class="tab-badge px-1.5 py-0.2 text-[11px] rounded-full">5</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section: Modern Classical Academy Banner -->
+  <section class="navy-gradient musical-grid text-white relative overflow-hidden border-b border-brass-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-brass-400/30 text-brass-300 text-xs font-medium backdrop-blur-xs">
+            <span class="w-2 h-2 rounded-full bg-brass-400 animate-pulse"></span>
+            <span>คลังทรัพยากรการเรียนการสอนและวิชาการดนตรีคลาสสิก</span>
+          </div>
+          
+          <h2 class="font-display text-2xl sm:text-4xl lg:text-[40px] font-bold tracking-tight leading-tight">
+            ศูนย์รวมศาสตร์การสอนเฟรนช์ฮอร์น<br/>
+            <span class="font-serif italic font-semibold text-brass-400 text-3xl sm:text-4xl lg:text-[42px]">French Horn Pedagogy & Resource Portal</span>
+          </h2>
+          
+          <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed font-light">
+            รวบรวมตำราหลักการสอน (Pedagogy Guides) แบบฝึกหัดมาตรฐานสากล (Etudes) วิดีโอสาธิตเทคนิคการบรรเลง บทความวิจัยเชิงอะคูสติกและจิตวิทยาดนตรี พร้อมทำเนียบศิลปินเฟรนช์ฮอร์น เชื่อมต่อตรงกับคลังเอกสาร Google Drive
+          </p>
+
+          <!-- Mobile Search Bar -->
+          <div class="sm:hidden pt-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input 
+                type="text" 
+                id="mobileSearchInput"
+                placeholder="ค้นหาสื่อการสอน, ผู้แต่ง, เทคนิค..." 
+                oninput="handleSearch(this.value)"
+                class="w-full pl-10 pr-9 py-2.5 bg-white text-sm text-navy-900 placeholder-slate-400 rounded-xl shadow-md outline-hidden"
+              />
+              <button id="clearSearchMobile" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics Dashboard Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+          <div onclick="switchCategory('books')" class="cursor-pointer bg-white/8 hover:bg-white/12 border border-white/10 hover:border-brass-400/50 rounded-2xl p-4 backdrop-blur-xs transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="p-2 rounded-lg bg-brass-500/20 text-brass-300 group-hover:scale-110 transition-transform">
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </span>
+              <span class="text-2xl font-display font-bold text-white" id="stat-books">3</span>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">1. หนังสือ & คู่มือสอน</p>
+            <p class="text-[11px] text-brass-300/80 mt-0.5">Pedagogy Guides</p>
+          </div>
+
+          <div onclick="switchCategory('etudes')" class="cursor-pointer bg-white/8 hover:bg-white/12 border border-white/10 hover:border-brass-400/50 rounded-2xl p-4 backdrop-blur-xs transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="p-2 rounded-lg bg-brass-500/20 text-brass-300 group-hover:scale-110 transition-transform">
+                <i data-lucide="music" class="w-4 h-4"></i>
+              </span>
+              <span class="text-2xl font-display font-bold text-white" id="stat-etudes">3</span>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">2. แบบฝึกหัดเทคนิค</p>
+            <p class="text-[11px] text-brass-300/80 mt-0.5">Etudes & Syllabus</p>
+          </div>
+
+          <div onclick="switchCategory('videos')" class="cursor-pointer bg-white/8 hover:bg-white/12 border border-white/10 hover:border-brass-400/50 rounded-2xl p-4 backdrop-blur-xs transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="p-2 rounded-lg bg-brass-500/20 text-brass-300 group-hover:scale-110 transition-transform">
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+              </span>
+              <span class="text-2xl font-display font-bold text-white" id="stat-videos">3</span>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">3. วิดีโอสาธิตการสอน</p>
+            <p class="text-[11px] text-brass-300/80 mt-0.5">YouTube Masterclasses</p>
+          </div>
+
+          <div onclick="switchCategory('research')" class="cursor-pointer bg-white/8 hover:bg-white/12 border border-white/10 hover:border-brass-400/50 rounded-2xl p-4 backdrop-blur-xs transition-all group">
+            <div class="flex items-center justify-between mb-2">
+              <span class="p-2 rounded-lg bg-brass-500/20 text-brass-300 group-hover:scale-110 transition-transform">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+              </span>
+              <span class="text-2xl font-display font-bold text-white" id="stat-research">3</span>
+            </div>
+            <p class="text-xs text-slate-300 font-medium">4. บทความวิจัยวิชาการ</p>
+            <p class="text-[11px] text-brass-300/80 mt-0.5">Acoustics & Psychology</p>
+          </div>
+
+          <div onclick="switchCategory('players')" class="col-span-2 sm:col-span-1 lg:col-span-2 cursor-pointer bg-white/8 hover:bg-white/12 border border-white/10 hover:border-brass-400/50 rounded-2xl p-3.5 px-4 backdrop-blur-xs transition-all flex items-center justify-between group">
+            <div class="flex items-center gap-3">
+              <span class="p-2 rounded-lg bg-brass-500/20 text-brass-300 group-hover:scale-110 transition-transform">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs text-slate-200 font-medium">5. แกลเลอรีนักดนตรีเฟรนช์ฮอร์น</p>
+                <p class="text-[11px] text-brass-300/80">Featured Horn Players Gallery (คลิกดูภาพขยายและบันทึกประวัติ)</p>
+              </div>
+            </div>
+            <span class="text-2xl font-display font-bold text-white" id="stat-players">5</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Controls & Filter Toolbar -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <h3 id="sectionTitle" class="font-display text-xl sm:text-2xl font-bold text-navy-900">
+            สื่อการสอนและทรัพยากรทั้งหมด
+          </h3>
+          <span id="resultCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-brass-100 text-brass-600 border border-brass-300">
+            17 รายการ
+          </span>
+        </div>
+        <p id="sectionSubtitle" class="text-xs sm:text-sm text-slate-500 mt-1">
+          แสดงเนื้อหาครบทั้ง 5 หมวดหมู่ คลิกที่การ์ดเพื่อดูรายละเอียดเชิงลึก อ่านบทสรุปงานวิจัย หรือเปิดไฟล์ต้นฉบับ
+        </p>
+      </div>
+
+      <!-- View Mode Toggle & Quick Reset -->
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button id="resetFilterBtn" onclick="resetAllFilters()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition-colors">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>ล้างตัวกรอง</span>
+        </button>
+
+        <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200" role="group" aria-label="รูปแบบการแสดงผล">
+          <button id="viewGridBtn" onclick="setViewMode('grid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-navy-900 shadow-xs transition-all">
+            <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-brass-600"></i>
+            <span>การ์ด</span>
+          </button>
+          <button id="viewListBtn" onclick="setViewMode('list')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-900 transition-all">
+            <i data-lucide="list" class="w-3.5 h-3.5"></i>
+            <span>รายการ</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Content Container -->
+    <div id="portalContent" class="space-y-12"></div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden py-16 text-center bg-white rounded-3xl border border-slate-200/80 shadow-card">
+      <div class="w-16 h-16 rounded-2xl bg-navy-50 text-navy-700 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="search-x" class="w-8 h-8 text-brass-600"></i>
+      </div>
+      <h4 class="font-display text-lg font-bold text-navy-900">ไม่พบสื่อการสอนที่ตรงกับคำค้นหา</h4>
+      <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+        ลองค้นหาด้วยคำสำคัญอื่น เช่น "Farkas", "Kopprasch", "Legato", "Impedance", "Buzzing" หรือล้างคำค้นหาเพื่อดูรายการทั้งหมด
+      </p>
+      <button onclick="resetAllFilters()" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition-all">
+        <i data-lucide="refresh-cw" class="w-4 h-4 text-brass-400"></i>
+        <span>แสดงสื่อการสอนทั้งหมด</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-navy-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-navy-800/80">
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-brass-500"></span>
+            <h4 class="font-display font-bold text-white text-base">French Horn Pedagogy & Resource Portal</h4>
+          </div>
+          <p class="text-xs text-slate-400 max-w-xl">
+            พอร์ทัลรวบรวมตำราการสอนเฟรนช์ฮอร์น แบบฝึกหัดมาตรฐาน วิดีโอสาธิต บทความวิจัย และทำเนียบนักดนตรี สำหรับนิสิต นักศึกษา ครูผู้สอน และผู้สนใจดนตรีคลาสสิก
+          </p>
+          <div class="pt-2">
+            <span class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-xl bg-navy-900 border border-brass-500/35 text-xs text-brass-300 font-medium">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-brass-400 shrink-0"></i>
+              <span>ผู้จัดทำเว็บไซต์ / Creator:</span>
+              <strong class="text-white font-semibold">นาย พงศ์ภัค อุปพัทธวาณิชย์</strong>
+              <span class="text-slate-400">•</span>
+              <span class="text-brass-200">เลขนิสิต 6742510235</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="openVercelGuideModal()"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl brass-gradient text-navy-950 text-xs font-bold shadow-sm hover:opacity-95 transition-opacity"
+          >
+            <i data-lucide="rocket" class="w-3.5 h-3.5"></i>
+            <span>คู่มืออัปโหลดขึ้น Vercel</span>
+          </button>
+
+          <a href="https://drive.google.com/drive/folders/1JcOxKw8AKKObH_qYBz6MJtNz2_UZLwFi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-brass-300 border border-brass-500/30 text-xs font-medium transition-all">
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>คลังเอกสาร Google Drive หลัก</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 French Horn Pedagogy & Resource Portal • ผู้จัดทำเว็บไซต์: นาย พงศ์ภัค อุปพัทธวาณิชย์ (เลขนิสิต 6742510235)</p>
+        <div class="flex items-center gap-4">
+          <button onclick="switchCategory('books')" class="hover:text-brass-400 transition-colors">หนังสือ</button>
+          <button onclick="switchCategory('etudes')" class="hover:text-brass-400 transition-colors">แบบฝึกหัด</button>
+          <button onclick="switchCategory('videos')" class="hover:text-brass-400 transition-colors">วิดีโอ</button>
+          <button onclick="switchCategory('research')" class="hover:text-brass-400 transition-colors">บทความวิจัย</button>
+          <button onclick="switchCategory('players')" class="hover:text-brass-400 transition-colors">นักดนตรี</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Detail / Preview / Video / Research / Player Profile Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-navy-950/75 backdrop-blur-xs animate-fade-in" onclick="closeModalOnBackdrop(event)">
+    <div id="modalDialog" class="bg-white w-full max-w-4xl max-h-[92vh] rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col animate-slide-up">
+      <!-- Modal Header -->
+      <div class="navy-gradient text-white px-5 sm:px-7 py-4 sm:py-5 flex items-start justify-between gap-4 border-b border-brass-500/30 shrink-0">
+        <div class="space-y-1">
+          <div id="modalBadgeRow" class="flex flex-wrap items-center gap-2"></div>
+          <h3 id="modalTitle" class="font-display text-lg sm:text-xl font-bold text-white leading-snug"></h3>
+          <p id="modalSubtitle" class="text-xs sm:text-sm text-brass-300 font-medium"></p>
+        </div>
+        <button onclick="closeModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors shrink-0" aria-label="ปิดหน้าต่าง">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div id="modalBody" class="p-5 sm:p-7 overflow-y-auto space-y-6 text-navy-900"></div>
+
+      <!-- Modal Footer -->
+      <div id="modalFooter" class="px-5 sm:px-7 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (Replaces alert) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-brass-500/40">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-brass-400 shrink-0"></i>
+    <span id="toastMessage">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER DATASET (All 5 Categories with Exact Titles, Details & Drive URLs)
+    // =========================================================================
+    const PORTAL_DATA = {
+      books: [
+        {
+          id: 'book-1',
+          category: 'books',
+          categoryLabel: '1. หนังสือ (Books & Pedagogy Guides)',
+          badge: 'Pedagogy Guide',
+          title: 'Horn Pedagogy 101: The Nuts and Bolts of Teaching Horn',
+          author: 'โดย Charles Gavin (อ้างอิง Prof. Paul Anderson & Philip Farkas)',
+          summary: 'คู่มือพื้นฐานการสอนเฟรนช์ฮอร์นอย่างเป็นระบบ ครอบคลุมการจัดท่าทางการนั่งและยืน การวางมือขวาในลำโพง (Right-hand position) การวางมือซ้าย รูปปากแบบ Puckered smile และสัดส่วนการวางปากเป่า 2/3 ริมฝีปากบน และ 1/3 ริมฝีปากล่าง',
+          driveUrl: 'https://drive.google.com/file/d/1YU6W84gCCmTkOMfUkLt4o13kfOCJfE84/view?usp=drivesdk',
+          fileId: '1YU6W84gCCmTkOMfUkLt4o13kfOCJfE84',
+          tags: ['พื้นฐานการสอน', 'การจัดท่าทาง', 'การวางมือขวา', 'Puckered Smile', 'สัดส่วน 2/3 บน 1/3 ล่าง', 'Philip Farkas'],
+          highlights: [
+            'การจัดสมดุลร่างกาย (Posture): นั่งหลังตรงผ่อนคลาย นำเครื่องดนตรีเข้ามาหาตัวผู้เล่น ไม่ก้มศีรษะเข้าหาปากเป่า',
+            'การวางมือขวาในลำโพง (Right Hand Position): ทำมือเป็นรูปถ้วยเล็กน้อย (Cupped hand) วางนิ้วชิดกันพิงผนังลำโพงด้านในตรงข้ามลำตัว เพื่อควบคุมคุณภาพเสียงและระดับเสียง (Intonation)',
+            'การวางมือซ้าย (Left Hand): นิ้วก้อยเกี่ยวตะขอ (Pinky hook) อย่างผ่อนคลาย ปลายนิ้วโค้งกดบนแป้นวาล์วอย่างมั่นคง',
+            'โครงสร้างรูปปาก (Embouchure): ใช้หลักการ "Puckered Smile" มุมปากกระชับ คางเรียบตึง วางปากเป่าในสัดส่วน 2/3 บนริมฝีปากบน และ 1/3 บนริมฝีปากล่าง'
+          ]
+        },
+        {
+          id: 'book-2',
+          category: 'books',
+          categoryLabel: '1. หนังสือ (Books & Pedagogy Guides)',
+          badge: 'Practice Routine',
+          title: "High School Player's Guide to Playing the Horn",
+          author: 'โดย Jeffrey Agrell (University of Iowa)',
+          summary: 'คู่มือและตารางฝึกซ้อมประจำวัน 5 ขั้นตอน (Warm-ups, Technique Review, Technique Development, Problem Solving, Performance) พร้อมแบบฝึกการสั่นริมฝีปาก (Buzzing) และการเชื่อมเสียงข้ามขั้นฮาร์มอนิก (Lip Slurs)',
+          driveUrl: 'https://drive.google.com/file/d/10D_fKvl3R9EdIRrVdTSx5qF9jTeoVqux/view?usp=drivesdk',
+          fileId: '10D_fKvl3R9EdIRrVdTSx5qF9jTeoVqux',
+          tags: ['ตารางฝึกซ้อม 5 ขั้นตอน', 'Warm-ups', 'Buzzing', 'Lip Slurs', 'อนุกรมฮาร์มอนิก', 'Jeffrey Agrell'],
+          highlights: [
+            'ขั้นที่ 1 Warm-ups: การหายใจลึก (Deep Breathing), การเป่าปากเป่า (Mouthpiece Buzzing) และโน้ตยาวเพื่อเปิดทางเดินลม',
+            'ขั้นที่ 2 Technique Review: ทบทวนทักษะพื้นฐาน สเกล และความแม่นยำของการเริ่มเสียง (Attack)',
+            'ขั้นที่ 3 Technique Development: แบบฝึก Lip Slurs บนอนุกรมฮาร์มอนิก (Harmonic Series) เพื่อความยืดหยุ่นของกล้ามเนื้อริมฝีปาก',
+            'ขั้นที่ 4 Problem Solving: การแยกซ้อมจุดยากในบทเพลงด้วยการลดความเร็วและเปลี่ยนจังหวะ',
+            'ขั้นที่ 5 Performance: การซ้อมจำลองสถานการณ์แสดงจริง (Run-through) โดยไม่หยุดกลางคัน'
+          ]
+        },
+        {
+          id: 'book-3',
+          category: 'books',
+          categoryLabel: '1. หนังสือ (Books & Pedagogy Guides)',
+          badge: 'Legato & Phrasing',
+          title: 'Legato Etudes for French Horn',
+          author: 'โดย John R. Shoemaker (เรียบเรียงจากทำนองร้องของ Giuseppe Concone)',
+          summary: 'แบบฝึกหัดการเป่าสไตล์ Legato จำนวน 24 บท ดัดแปลงจากบทฝึกร้องเพลงของ Giuseppe Concone เน้นการเชื่อมโยงทำนองให้ลื่นไหลดุจเสียงร้อง การขยายช่วงเสียงต่ำ และการฝึกอ่านกุญแจฟาแบบสมัยใหม่ (New Notation)',
+          driveUrl: 'https://drive.google.com/file/d/1OqZDgE_eRGx6CW2R4-MIpsOmTDOPENWm/view?usp=drivesdk',
+          fileId: '1OqZDgE_eRGx6CW2R4-MIpsOmTDOPENWm',
+          tags: ['Legato 24 บท', 'Giuseppe Concone', 'Cantabile', 'ช่วงเสียงต่ำ', 'กุญแจฟา New Notation'],
+          highlights: [
+            'ถ่ายทอดแนวคิด "Singing on the Horn" ผ่านทำนอง Vocalise อันไพเราะของ Giuseppe Concone ทั้ง 24 บท',
+            'ฝึกการรักษาความต่อเนื่องของกระแสลม (Steady Air Stream) ระหว่างการเปลี่ยนนิ้วและการข้ามขั้นคู่กว้าง',
+            'พัฒนาการควบคุมช่วงเสียงต่ำ (Low Register) ให้มีความกังวานและกลมกลืนกับช่วงเสียงกลาง',
+            'ฝึกทักษะการอ่านกุญแจฟาในระบบบันทึกโน้ตสมัยใหม่ (Bass Clef - New Notation) ที่จำเป็นสำหรับนักฮอร์นออร์เคสตรา'
+          ]
+        }
+      ],
+
+      etudes: [
+        {
+          id: 'etude-1',
+          category: 'etudes',
+          categoryLabel: '2. แบบฝึกหัด (Etudes & Technical Exercises)',
+          badge: 'Standard Repertoire',
+          title: 'G. Kopprasch: 50 Etudes for French Horn, Op. 6',
+          author: 'ประพันธ์โดย Georg Kopprasch (Revised by Oscar Franz)',
+          summary: 'แบบฝึกหัดมาตรฐานระดับโลก 50 บทที่นักเฟรนช์ฮอร์นทุกคนต้องศึกษา ครอบคลุมการเป่าสั้นกระชับ (Staccato), รูปแบบการตัดลิ้น (Articulation), การกระโดดข้ามขั้นคู่กว้าง (Wide Intervals) และความคล่องตัวของนิ้ว',
+          driveUrl: 'https://drive.google.com/file/d/1GSTLU7ua7moNv4DcQ34wByf7vEFNqC3F/view?usp=drivesdk',
+          fileId: '1GSTLU7ua7moNv4DcQ34wByf7vEFNqC3F',
+          tags: ['Kopprasch Op.6', '50 Etudes', 'Staccato', 'Articulation', 'ความคล่องตัวของนิ้ว'],
+          highlights: [
+            'รวบรวมแบบฝึกหัดครบทั้ง 50 บท (Book I & Book II) ฉบับชำระโดย Oscar Franz',
+            'พัฒนาความคมชัดและสม่ำเสมอของการตัดลิ้น (Single, Double & Triple Tonguing)',
+            'ฝึกความแม่นยำในการกระโดดข้ามขั้นคู่ Octave และ Arpeggio อย่างรวดเร็ว',
+            'เป็นแบบฝึกหัดบังคับสำหรับการสอบเข้าสถาบันดนตรีและการออดิชันวงออร์เคสตราระดับสากล'
+          ]
+        },
+        {
+          id: 'etude-2',
+          category: 'etudes',
+          categoryLabel: '2. แบบฝึกหัด (Etudes & Technical Exercises)',
+          badge: 'Advanced Waldhorn',
+          title: 'B. Eduard Müller: 22 Etudes for Waldhorn, Op. 64 (Heft I)',
+          author: 'ประพันธ์โดย Bernhard Eduard Müller',
+          summary: 'แบบฝึกหัดขั้นสูง 22 บท รวมถึงบทฝึกที่นำทำนองสำคัญจาก Symphony No. 9 และ Septett Op. 20 ของ Beethoven มาเรียบเรียง ฝึกการใช้ Alternativ-Griff (นิ้วช่วย) และการรัวเสียง (Trill) อย่างวิจิตร',
+          driveUrl: 'https://drive.google.com/file/d/1adsJV9XCMqc1Ow0X8E903gU19jtnS9B8/view?usp=drivesdk',
+          fileId: '1adsJV9XCMqc1Ow0X8E903gU19jtnS9B8',
+          tags: ['Eduard Müller', 'Op. 64', 'Beethoven Symphony 9', 'Alternativ-Griff', 'Trill'],
+          highlights: [
+            'เตรียมความพร้อมสู่บทเพลงเดี่ยวและแนวออร์เคสตราขั้นสูงของ Ludwig van Beethoven (Symphony No. 9 & Septett)',
+            'ฝึกเทคนิคการใช้ระบบนิ้วทางเลือก (Alternativ-Griff / Alternate Fingerings) เพื่อแก้ปัญหาเสียงเพี้ยนและเพิ่มความลื่นไหล',
+            'พัฒนาความเร็วและความสม่ำเสมอของการรัวเสียง (Lip Trills & Valve Trills)',
+            'เสริมสร้างความแข็งแรงและความทนทานของกล้ามเนื้อริมฝีปาก (Endurance)'
+          ]
+        },
+        {
+          id: 'etude-3',
+          category: 'etudes',
+          categoryLabel: '2. แบบฝึกหัด (Etudes & Technical Exercises)',
+          badge: 'Exam Syllabus',
+          title: 'MTB Technical Exercises for French Horn (Grades 1–5)',
+          author: 'Music Teachers’ Board (September 2020 Syllabus)',
+          summary: 'แบบฝึกหัดเทคนิคตามเกณฑ์การสอบวัดระดับเกรด 1–5 ครอบคลุมการพัฒนาคุณภาพเสียง (Tone Quality), Lip Slurs บนท่อ F และ B♭, เทคนิคการอุดลำโพง (Hand Stopping) และการอ่านโน้ตกุญแจฟา',
+          driveUrl: 'https://drive.google.com/file/d/1ZAKmrMmPPx58syAE4X0f-hvWWAab5QlJ/view?usp=drivesdk',
+          fileId: '1ZAKmrMmPPx58syAE4X0f-hvWWAab5QlJ',
+          tags: ['MTB Syllabus', 'Grades 1-5', 'ท่อ F และ Bb', 'Hand Stopping', 'กุญแจฟา'],
+          highlights: [
+            'โครงสร้างแบบฝึกหัดเรียงลำดับความยากง่ายอย่างเป็นระบบตั้งแต่ Grade 1 ถึง Grade 5',
+            'ฝึกการควบคุมความสมดุลของเสียงและการเปลี่ยนท่อเสียงระหว่างฝั่ง F Horn และ B♭ Horn',
+            'แนะนำพื้นฐานการอุดลำโพง (Hand Stopping) และการชดเชยระดับเสียงอย่างถูกต้อง',
+            'ปูพื้นฐานการอ่านกุญแจฟา (Bass Clef) สำหรับผู้เรียนระดับต้นถึงระดับกลาง'
+          ]
+        }
+      ],
+
+      videos: [
+        {
+          id: 'video-1',
+          category: 'videos',
+          categoryLabel: '3. วิดีโอ (Video Masterclasses & Performances)',
+          badge: 'Video Masterclass #1',
+          title: 'คลิปการสอนและสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น ชุดที่ 1',
+          author: 'YouTube Masterclass & Demonstration Series',
+          summary: 'วิดีโอสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น การควบคุมลม การสร้างคุณภาพเสียง และการฝึกซ้อมเชิงปฏิบัติ สามารถกดเปิดเล่นภายในหน้าต่างพรีวิวได้ทันที',
+          youtubeId: '3r7CRY2_0OI',
+          youtubeUrl: 'https://youtube.com/watch?v=3r7CRY2_0OI',
+          thumbnailUrl: 'https://img.youtube.com/vi/3r7CRY2_0OI/hqdefault.jpg',
+          tags: ['YouTube Video', 'Masterclass', 'เทคนิคการบรรเลง', 'ชุดที่ 1'],
+          highlights: [
+            'สาธิตท่าทางการเป่าและการควบคุมกระแสลมอย่างละเอียด',
+            'สามารถรับชมผ่านตัวเล่นวิดีโอฝังตัว (Embedded Player) บนหน้าเว็บได้ทันที',
+            'เหมาะสำหรับใช้ประกอบการทบทวนบทเรียนและสังเกตสรีรวิทยาการเป่า'
+          ]
+        },
+        {
+          id: 'video-2',
+          category: 'videos',
+          categoryLabel: '3. วิดีโอ (Video Masterclasses & Performances)',
+          badge: 'Video Masterclass #2',
+          title: 'คลิปการสอนและสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น ชุดที่ 2',
+          author: 'YouTube Masterclass & Demonstration Series',
+          summary: 'วิดีโอสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น การเชื่อมเสียง การเปลี่ยนช่วงเสียง และการตีความบทเพลงคลาสสิก สามารถกดเปิดเล่นภายในหน้าต่างพรีวิวได้ทันที',
+          youtubeId: 'xfp_Cw2afhE',
+          youtubeUrl: 'https://youtube.com/watch?v=xfp_Cw2afhE',
+          thumbnailUrl: 'https://img.youtube.com/vi/xfp_Cw2afhE/hqdefault.jpg',
+          tags: ['YouTube Video', 'Masterclass', 'การเชื่อมเสียง', 'ชุดที่ 2'],
+          highlights: [
+            'เจาะลึกเทคนิคการเชื่อมทำนอง (Legato) และความแม่นยำในการเข้าโน้ต',
+            'ตัวอย่างการฝึกซ้อมเพื่อพัฒนาความสม่ำเสมอของโทนเสียงในแต่ละช่วงเสียง',
+            'รองรับการเปิดชมเต็มหน้าจอทั้งบนคอมพิวเตอร์และสมาร์ทโฟน'
+          ]
+        },
+        {
+          id: 'video-3',
+          category: 'videos',
+          categoryLabel: '3. วิดีโอ (Video Masterclasses & Performances)',
+          badge: 'Video Masterclass #3',
+          title: 'คลิปการสอนและสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น ชุดที่ 3',
+          author: 'YouTube Masterclass & Demonstration Series',
+          summary: 'วิดีโอสาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น การฝึกความคล่องตัวและการแสดงออกทางดนตรี สามารถกดเปิดเล่นภายในหน้าต่างพรีวิวได้ทันที',
+          youtubeId: 'WoaKn2A8OCM',
+          youtubeUrl: 'https://youtube.com/watch?v=WoaKn2A8OCM',
+          thumbnailUrl: 'https://img.youtube.com/vi/WoaKn2A8OCM/hqdefault.jpg',
+          tags: ['YouTube Video', 'Performance', 'เทคนิคขั้นสูง', 'ชุดที่ 3'],
+          highlights: [
+            'สาธิตการประยุกต์ใช้เทคนิคการฝึกซ้อมสู่การบรรเลงบทเพลงจริง',
+            'วิเคราะห์รายละเอียดการควบคุมไดนามิกและสีสันของเสียงเฟรนช์ฮอร์น',
+            'คลิกเพื่อเปิดหน้าต่างเล่นวิดีโอความคมชัดสูงได้ทันที'
+          ]
+        }
+      ],
+
+      research: [
+        {
+          id: 'research-1',
+          category: 'research',
+          categoryLabel: '4. บทความวิจัย (Research Articles)',
+          badge: 'Acoustics & Organology',
+          title: 'บทความวิจัยที่ 1: โครงสร้างท่อลมและการสั่นพ้องของเสียงเฟรนช์ฮอร์น',
+          englishTitle: 'Input Impedance and Bore Profile Optimization of the Double French Horn',
+          author: 'อ้างอิงแนวคิดเชิงอะคูสติกของ Arthur H. Benade & Murray Campbell',
+          summary: 'วิเคราะห์ค่าอิมพีแดนซ์ขาเข้า (Input Impedance) รูปทรงท่อนำลม (Leadpipe Taper) อัตราส่วนท่อทรงกระบอกต่อท่อทรงกรวย และตารางเปรียบเทียบทางฟิสิกส์ระหว่างระบบท่อเสียง F (3.7 ม.) กับ B♭ (2.7 ม.)',
+          driveUrl: 'https://drive.google.com/file/d/13iCJ7o8a4jkOCCDTDBBbbcZFgsSiouOp/view?usp=drivesdk',
+          fileId: '13iCJ7o8a4jkOCCDTDBBbbcZFgsSiouOp',
+          tags: ['Input Impedance', 'Leadpipe Taper', 'Double Horn F/Bb', 'Arthur H. Benade', 'Acoustics'],
+          abstract: 'งานวิจัยนี้ศึกษาพฤติกรรมทางอะคูสติกของ Double French Horn โดยมุ่งเน้นการวัดค่าอิมพีแดนซ์ขาเข้า (Input Impedance) เพื่ออธิบายความสัมพันธ์ระหว่างรูปทรงเรขาคณิตของท่อนำลม (Leadpipe Taper) อัตราส่วนท่อทรงกระบอก (Cylindrical Bore) กับท่อทรงกรวย (Conical Flare) ที่มีผลต่อความเสถียรของยอดคลื่นนิ่ง (Resonance Peaks) และความแม่นยำของอนุกรมฮาร์มอนิกในระบบท่อ F และท่อ B♭',
+          keyFindings: [
+            'รูปทรงของ Leadpipe Taper มีผลโดยตรงต่อค่า Q-factor ของยอดการสั่นพ้องในย่านความถี่สูง (Harmonics ที่ 8–16) ช่วยลดความเสี่ยงในการเกิดเสียงแตก (Cracked Notes)',
+            'ท่อ F (ความยาว ~3.7 เมตร) มีระยะห่างระหว่างอนุกรมฮาร์มอนิกแคบกว่าท่อ B♭ (ความยาว ~2.7 เมตร) ประมาณ 37% ทำให้ผู้เล่นต้องใช้ความละเอียดในการควบคุมริมฝีปากสูงกว่าในย่านเสียงสูง',
+            'การเปลี่ยนเข้าสู่ท่อ B♭ ช่วยเพิ่มความสูงของยอดอิมพีแดนซ์ในย่านโน้ตสูง ทำให้การเข้าโน้ต (Attack) คมชัดและประหยัดพลังงานลมมากขึ้น'
+          ],
+          comparisonTable: {
+            headers: ['คุณลักษณะทางอะคูสติก', 'ระบบท่อ F (F Horn Side)', 'ระบบท่อ B♭ (B♭ Horn Side)'],
+            rows: [
+              ['ความยาวท่อลมโดยประมาณ', '3.70 เมตร (12.1 ฟุต)', '2.70 เมตร (8.9 ฟุต)'],
+              ['ความถี่มูลฐาน (Fundamental)', 'F1 (~43.65 Hz)', 'B♭1 (~58.27 Hz)'],
+              ['ความหนาแน่นของอนุกรมฮาร์มอนิก', 'หนาแน่นสูง (เสี่ยงต่อการเป่าข้ามโน้ตในเสียงสูง)', 'ห่างกว่า 37% (เข้าโน้ตสูงได้แม่นยำกว่า)'],
+              ['คุณลักษณะสีสันเสียง (Timbre)', 'อบอุ่น นุ่มลึก อุดมด้วยฮาร์มอนิกคู่ต่ำ', 'สว่าง พุ่ง ชัดเจน (Projection สูง)'],
+              ['การใช้งานที่เหมาะสม', 'ช่วงเสียงกลาง-ต่ำ และแนวทำนองที่ต้องการความอบอุ่น', 'ช่วงเสียงสูง (ตั้งแต่ G4 ขึ้นไป) และแนวที่ต้องการความแม่นยำ']
+            ]
+          }
+        },
+        {
+          id: 'research-2',
+          category: 'research',
+          categoryLabel: '4. บทความวิจัย (Research Articles)',
+          badge: 'Music Psychology',
+          title: 'บทความวิจัยที่ 2: จิตวิทยาการรับรู้เสียงและการฝึกซ้อมเฟรนช์ฮอร์น',
+          englishTitle: 'Auditory Imagery, Pitch Accuracy, and Mental Practice in French Horn Performance',
+          author: 'สาขาจิตวิทยาดนตรีและการศึกษาการแสดง (Music Cognition & Pedagogy)',
+          summary: 'ศึกษาบทบาทของการได้ยินเสียงในใจ (Audiation / Auditory Imagery) การฝึกปากเป่า (Mouthpiece Buzzing) และกรอบการฝึกซ้อมเชิงจิตวิทยา 3 ขั้นตอน เพื่อลดความผิดพลาดของระดับเสียงและอาการประหม่าบนเวที (MPA)',
+          driveUrl: 'https://drive.google.com/file/d/1dyxRsOwj0gRa2y4oRCOguuzzpgWAD2q0/view?usp=drivesdk',
+          fileId: '1dyxRsOwj0gRa2y4oRCOguuzzpgWAD2q0',
+          tags: ['Audiation', 'Auditory Imagery', 'Mouthpiece Buzzing', 'Mental Practice', 'ลดอาการประหม่า'],
+          abstract: 'เนื่องจากเฟรนช์ฮอร์นมีระยะห่างระหว่างอนุกรมฮาร์มอนิกที่แคบมากในย่านเสียงใช้งานจริง ผู้บรรเลงจึงจำเป็นต้องสร้างภาพเสียงในใจ (Auditory Imagery / Audiation) ที่ชัดเจนก่อนการเปล่งเสียง บทความนี้วิเคราะห์กลไกทางประสาทวิทยาและการรับรู้เสียง พร้อมเสนอกรอบการฝึกซ้อม 3 ขั้นตอนที่ผสานการฝึกปากเป่า (Mouthpiece Buzzing) เข้ากับการซ้อมในจินตนาการเพื่อเพิ่มความแม่นยำและลดความวิตกกังวลในการแสดง (Music Performance Anxiety)',
+          keyFindings: [
+            'การได้ยินเสียงในใจ (Audiation) ก่อนหายใจเข้าช่วยกระตุ้นการทำงานของกล้ามเนื้อรอบริมฝีปาก (Orbicularis Oris) ให้ปรับความตึงล่วงหน้าได้ตรงกับความถี่เป้าหมาย',
+            'การฝึก Mouthpiece Buzzing เป็นตัวเชื่อมระหว่างจินตภาพทางเสียงกับการควบคุมกล้ามเนื้อโดยไม่มีแรงต้านจากท่อเครื่องดนตรีมาช่วยพยุง',
+            'การใช้กรอบฝึกซ้อม 3 ขั้นตอนอย่างต่อเนื่องช่วยลดอัตราการเกิดโน้ตพลาด (Clams) และลดระดับความวิตกกังวลบนเวทีได้อย่างมีนัยสำคัญ'
+          ],
+          comparisonTable: {
+            headers: ['ขั้นตอนการฝึกซ้อม', 'กระบวนการปฏิบัติ (Protocol)', 'ผลลัพธ์ทางจิตวิทยาและสรีรวิทยา'],
+            rows: [
+              ['ขั้นที่ 1: Hear (Audiation)', 'ฟังหรือร้องทำนองในใจให้ได้ยินระดับเสียงและสีสันเสียงที่ชัดเจนก่อนหายใจ', 'สร้างแม่แบบความถี่ในสมอง (Internal Pitch Reference)'],
+              ['ขั้นที่ 2: Buzz (Motor Mapping)', 'เป่าทำนองผ่านปากเป่า (Mouthpiece) ควบคู่กับเครื่องตั้งสายหรือเปียโน', 'เชื่อมโยงภาพเสียงในใจเข้ากับความตึงกล้ามเนื้อริมฝีปากโดยตรง'],
+              ['ขั้นที่ 3: Play (Execution)', 'บรรเลงบนเครื่องเฟรนช์ฮอร์นด้วยความรู้สึกเดียวกับการเป่าปากเป่า', 'ลดความเกร็งและลดความกลัวความผิดพลาดขณะแสดงจริง']
+            ]
+          }
+        },
+        {
+          id: 'research-3',
+          category: 'research',
+          categoryLabel: '4. บทความวิจัย (Research Articles)',
+          badge: 'Historical Musicology',
+          title: 'บทความวิจัยที่ 3: บทบาทของเฟรนช์ฮอร์นในวงออร์เคสตรายุคคลาสสิก',
+          englishTitle: 'The Orchestral Horn in the Classical Era: Crooks, Hand-Horn Technique, and Timbral Blending',
+          author: 'สาขาดนตรีวิทยาประวัติศาสตร์และออร์เคสตรา (Historical Orchestration)',
+          summary: 'วิเคราะห์พัฒนาการของเฟรนช์ฮอร์นในผลงานของ Haydn, Mozart และ Beethoven การแบ่งบทบาทระหว่าง Cor Alto และ Cor Basse เทคนิคการปิดลำโพง (Hand-Stopping) และการใช้ท่อ Crook ต่างคีย์',
+          driveUrl: 'https://drive.google.com/file/d/1KcVTQWIrMWI1dadHsfzqwruJ4Xs_ca6R/view?usp=drivesdk',
+          fileId: '1KcVTQWIrMWI1dadHsfzqwruJ4Xs_ca6R',
+          tags: ['Classical Era', 'Natural Horn', 'Crooks', 'Cor Alto vs Cor Basse', 'Haydn Mozart Beethoven'],
+          abstract: 'บทความวิจัยนี้สำรวจวิวัฒนาการของเฟรนช์ฮอร์นธรรมชาติ (Natural Horn) ในยุคคลาสสิก (ค.ศ. 1750–1820) ผ่านงานประพันธ์ของ Joseph Haydn, Wolfgang Amadeus Mozart และ Ludwig van Beethoven โดยวิเคราะห์ระบบการเปลี่ยนท่อเสียง (Crooks) ความเชี่ยวชาญเฉพาะทางของนักฮอร์นเสียงสูง (Cor Alto) และนักฮอร์นเสียงต่ำ (Cor Basse) ตลอดจนการประยุกต์ใช้เทคนิค Hand-Horn เพื่อสร้างโน้ตนอกอนุกรมฮาร์มอนิกและการผสานเสียงกับกลุ่มเครื่องลมไม้และเครื่องสาย',
+          keyFindings: [
+            'การใช้ท่อ Crook ต่างคีย์ (เช่น C Alto, D, E♭, F, G, B♭ Basso) ไม่เพียงเปลี่ยนระดับเสียงของอนุกรมฮาร์มอนิก แต่ยังเปลี่ยนบุคลิกและสีสันเสียงของวงออร์เคสตราอย่างเด่นชัด',
+            'การแบ่งความถนัดระหว่าง Cor Alto (เน้นช่วงเสียงสูงและทำนอง) และ Cor Basse (เน้นช่วงเสียงต่ำและโน้ตกระโดดกว้าง) เป็นรากฐานของการจัดแนวฮอร์น 1–2 และ 3–4 ในปัจจุบัน',
+            'เทคนิค Hand-Horn ของ Anton Joseph Hampel เปิดโอกาสให้ Mozart และ Beethoven เขียนทำนองโครมาติกที่ซับซ้อนและสื่ออารมณ์ได้ลึกซึ้งยิ่งขึ้น'
+          ],
+          comparisonTable: {
+            headers: ['ประเด็นเปรียบเทียบ', 'Cor Alto (นักฮอร์นแนวที่ 1 / เสียงสูง)', 'Cor Basse (นักฮอร์นแนวที่ 2 / เสียงต่ำ)'],
+            rows: [
+              ['ช่วงเสียงหลักที่ถนัด', 'อนุกรมฮาร์มอนิกที่ 6 ถึง 16 (ช่วงเสียงกลางถึงสูง)', 'อนุกรมฮาร์มอนิกที่ 2 ถึง 12 (ครอบคลุมเสียงต่ำลึก)'],
+              ['ขนาดขอบและถ้วยปากเป่า', 'ปากเป่าตื้นกว่า ขอบแคบกว่า เพื่อความคล่องตัวในเสียงสูง', 'ถ้วยปากเป่าลึกและกว้างกว่า เพื่อความกังวานในเสียงต่ำ'],
+              ['บทบาทในวงออร์เคสตรา', 'บรรเลงแนวทำนองหลัก ประสานเสียงบน และ Fanfare', 'วางรากฐานเสียงประสาน เป่าโน้ต Pedal และ Arpeggio กว้าง'],
+              ['ตัวอย่างผลงานเด่นยุคคลาสสิก', 'Haydn Symphony No. 31 "Horn Signal"', 'Beethoven Symphony No. 9 (ท่อนที่ 3 แนว Horn 4)']
+            ]
+          }
+        }
+      ],
+
+      players: [
+        {
+          id: 'player-1',
+          category: 'players',
+          categoryLabel: '5. นักดนตรี (Featured Horn Players Gallery)',
+          badge: 'Hermann Baumann • 1934–2023',
+          fileName: 'IMG_2512.JPG',
+          era: '1934–2023 (Historical & Natural Horn Pioneer)',
+          defaultName: 'Hermann Baumann (แฮร์มันน์ เบามันน์)',
+          defaultRole: 'German Horn Virtuoso • Natural Horn Pioneer • Former Solo Horn, Stuttgart RSO & Prof. at Folkwang Hochschule Essen',
+          defaultBio: 'ศิลปินเฟรนช์ฮอร์นระดับตำนานชาวเยอรมันและผู้บุกเบิกการบรรเลงดนตรีตามแนวปฏิบัติทางประวัติศาสตร์ (Historical Performance Practice) รวมถึงเทคนิค Natural Horn (Hand-Horn) อดีตฮอร์นเดี่ยววง Stuttgart Radio Symphony Orchestra และศาสตราจารย์ ณ Folkwang Hochschule Essen — German horn virtuoso and pioneer of historical performance practice and natural horn (hand-horn) playing; former solo horn of Stuttgart Radio Symphony Orchestra and professor at Folkwang Hochschule Essen.',
+          driveUrl: 'https://drive.google.com/file/d/1TLh9bYtts1kvwq-s7BiP4Aufx-7Gbr2i/view?usp=drivesdk',
+          fileId: '1TLh9bYtts1kvwq-s7BiP4Aufx-7Gbr2i',
+          tags: ['Hermann Baumann', '1934–2023', 'Natural Horn', 'Hand-Horn', 'Stuttgart RSO', 'Folkwang Hochschule Essen', 'IMG_2512.JPG']
+        },
+        {
+          id: 'player-2',
+          category: 'players',
+          categoryLabel: '5. นักดนตรี (Featured Horn Players Gallery)',
+          badge: 'Sarah Willis • Berlin Philharmonic',
+          fileName: 'IMG_2513.JPG',
+          era: 'Contemporary (Berlin Philharmonic since 2001)',
+          defaultName: 'Sarah Willis (ซาราห์ วิลลิส)',
+          defaultRole: 'British-Canadian Horn Player & Educator • Member of the Berlin Philharmonic (since 2001) • Creator of "Sarah’s Music"',
+          defaultBio: 'นักเฟรนช์ฮอร์นและนักการศึกษาดนตรีชาวบริติช-แคนาดา สมาชิกวง Berlin Philharmonic (ตั้งแต่ปี ค.ศ. 2001) ผู้สร้างสรรค์รายการ "Sarah’s Music" และผู้ขับเคลื่อนการเผยแพร่ดนตรีคลาสสิกและศาสตร์การสอนฮอร์นสู่ผู้คนทั่วโลก — British-Canadian horn player and educator, member of the Berlin Philharmonic (since 2001), creator of "Sarah’s Music" and advocate for making classical music and horn pedagogy accessible worldwide.',
+          driveUrl: 'https://drive.google.com/file/d/1q4piFPSCLW7DGijAokiArIpJNDQOwb8u/view?usp=drivesdk',
+          fileId: '1q4piFPSCLW7DGijAokiArIpJNDQOwb8u',
+          tags: ['Sarah Willis', 'Berlin Philharmonic', 'Sarah’s Music', 'Horn Educator', 'Pedagogy', 'IMG_2513.JPG']
+        },
+        {
+          id: 'player-3',
+          category: 'players',
+          categoryLabel: '5. นักดนตรี (Featured Horn Players Gallery)',
+          badge: 'Stefan Dohr • b. 1965',
+          fileName: 'IMG_2514.JPG',
+          era: 'b. 1965 (Principal Horn, Berliner Philharmoniker since 1993)',
+          defaultName: 'Stefan Dohr (สเตฟาน โดร์)',
+          defaultRole: 'German Hornist • Principal Horn of the Berliner Philharmoniker (since 1993) • Soloist, Chamber Musician & Pedagogue',
+          defaultBio: 'นักเฟรนช์ฮอร์นชาวเยอรมันและหัวหน้าแนวฮอร์น (Principal Horn) แห่งวง Berliner Philharmoniker (ตั้งแต่ปี ค.ศ. 1993) ศิลปินเดี่ยว นักดนตรีแชมเบอร์ และอาจารย์ผู้สอนที่โดดเด่นด้านความกระจ่างของโทนเสียง ความหลากหลายทางรูปแบบศิลปะ และบทเพลงร่วมสมัย — German hornist and Principal Horn of the Berliner Philharmoniker (since 1993), renowned soloist, chamber musician, and pedagogue known for tonal clarity, stylistic range, and contemporary repertoire.',
+          driveUrl: 'https://drive.google.com/file/d/1pWz1UqESIBgAWAzvC9A4pIcbaWkkZXcU/view?usp=drivesdk',
+          fileId: '1pWz1UqESIBgAWAzvC9A4pIcbaWkkZXcU',
+          tags: ['Stefan Dohr', 'b. 1965', 'Berliner Philharmoniker', 'Principal Horn', 'Contemporary Repertoire', 'IMG_2514.JPG']
+        },
+        {
+          id: 'player-4',
+          category: 'players',
+          categoryLabel: '5. นักดนตรี (Featured Horn Players Gallery)',
+          badge: 'Frank Lloyd • b. 1952',
+          fileName: 'IMG_2515.JPG',
+          era: 'b. 1952 (Royal Academy of Music & IHS Leader)',
+          defaultName: 'Frank Lloyd (แฟรงก์ ลอยด์)',
+          defaultRole: 'Welsh Horn Virtuoso, Soloist & Pedagogue • Professor & Head of Brass, Royal Academy of Music London • IHS Leader',
+          defaultBio: 'ศิลปินเฟรนช์ฮอร์นชาวเวลส์ ศิลปินเดี่ยว และนักการศึกษาผู้ทรงคุณวุฒิ อดีตฮอร์นหลักของวงออร์เคสตราชั้นนำ ศาสตราจารย์และหัวหน้าภาควิชากลุ่มเครื่องทองเหลืองแห่ง Royal Academy of Music กรุงลอนดอน และผู้นำของ International Horn Society — Welsh horn virtuoso, soloist, and distinguished pedagogue; former principal horn with major orchestras and professor/head of brass at the Royal Academy of Music in London and International Horn Society leader.',
+          driveUrl: 'https://drive.google.com/file/d/1VQThC0589tb4egtsm4mU0_qK9yf9MUiw/view?usp=drivesdk',
+          fileId: '1VQThC0589tb4egtsm4mU0_qK9yf9MUiw',
+          tags: ['Frank Lloyd', 'b. 1952', 'Welsh Hornist', 'Royal Academy of Music', 'International Horn Society', 'IMG_2515.JPG']
+        },
+        {
+          id: 'player-5',
+          category: 'players',
+          categoryLabel: '5. นักดนตรี (Featured Horn Players Gallery)',
+          badge: 'Dale Clevenger • 1940–2024',
+          fileName: 'IMG_2516.JPG',
+          era: '1940–2024 (Principal Horn, Chicago Symphony 1966–2013)',
+          defaultName: 'Dale Clevenger (เดล คลีเวนเจอร์)',
+          defaultRole: 'American Hornist • Legendary Principal Horn, Chicago Symphony Orchestra (1966–2013) • Orchestral Pedagogue',
+          defaultBio: 'นักเฟรนช์ฮอร์นชาวอเมริกันและหัวหน้าแนวฮอร์นระดับตำนานแห่งวง Chicago Symphony Orchestra ยาวนานเกือบ 5 ทศวรรษ (ค.ศ. 1966–2013) ได้รับการยกย่องจากพลังเสียงที่กังวานทรงพลัง ความไพเราะอ่อนช้อย และอิทธิพลต่อศาสตร์การสอนฮอร์นออร์เคสตรายุคใหม่ — American hornist and legendary Principal Horn of the Chicago Symphony Orchestra for nearly five decades (1966–2013), celebrated for commanding projection, lyricism, and influence on modern orchestral horn pedagogy.',
+          driveUrl: 'https://drive.google.com/file/d/1apId5A5R2Oy9X8Wdy5vWlIpt9URgZbVa/view?usp=drivesdk',
+          fileId: '1apId5A5R2Oy9X8Wdy5vWlIpt9URgZbVa',
+          tags: ['Dale Clevenger', '1940–2024', 'Chicago Symphony Orchestra', 'Principal Horn', 'Orchestral Pedagogy', 'IMG_2516.JPG']
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE FOR PLAYER PROFILES
+    // =========================================================================
+    let currentCategory = 'all';
+    let searchQuery = '';
+    let viewMode = 'grid'; // 'grid' | 'list'
+    let customPlayerProfiles = {};
+
+    try {
+      const saved = localStorage.getItem('horn_portal_player_profiles_v2');
+      if (saved) customPlayerProfiles = JSON.parse(saved);
+    } catch (e) {
+      customPlayerProfiles = {};
+    }
+
+    function getPlayerProfile(player) {
+      const custom = customPlayerProfiles[player.id] || {};
+      return {
+        name: custom.name || player.defaultName,
+        role: custom.role || player.defaultRole,
+        era: custom.era || player.era,
+        bio: custom.bio || player.defaultBio
+      };
+    }
+
+    function savePlayerProfile(playerId, name, role, era, bio) {
+      customPlayerProfiles[playerId] = {
+        name: name.trim(),
+        role: role.trim(),
+        era: era.trim(),
+        bio: bio.trim()
+      };
+      try {
+        localStorage.setItem('horn_portal_player_profiles_v2', JSON.stringify(customPlayerProfiles));
+      } catch (e) {
+        // Ignore storage quota errors
+      }
+      renderPortal();
+      openItemModal(playerId);
+      showToast('บันทึกข้อมูลชื่อ ยุคสมัย และประวัตินักดนตรีเรียบร้อยแล้ว');
+    }
+
+    // =========================================================================
+    // 3. CATEGORY METADATA & FILTERING LOGIC
+    // =========================================================================
+    const CATEGORY_META = {
+      all: {
+        title: 'สื่อการสอนและทรัพยากรทั้งหมด',
+        subtitle: 'แสดงเนื้อหาครบทั้ง 5 หมวดหมู่ คลิกที่การ์ดเพื่อดูรายละเอียดเชิงลึก อ่านบทสรุปงานวิจัย หรือเปิดไฟล์ต้นฉบับ'
+      },
+      books: {
+        title: '1. หนังสือและคู่มือการสอน (Books & Pedagogy Guides)',
+        subtitle: 'ตำราหลักการสอนเฟรนช์ฮอร์น การจัดท่าทาง รูปปาก ตารางฝึกซ้อมประจำวัน และการเป่า Legato'
+      },
+      etudes: {
+        title: '2. แบบฝึกหัดและเทคนิค (Etudes & Technical Exercises)',
+        subtitle: 'แบบฝึกหัดมาตรฐานระดับโลกจาก Kopprasch, Eduard Müller และเกณฑ์สอบเทคนิค MTB Grades 1–5'
+      },
+      videos: {
+        title: '3. วิดีโอสาธิตและมาสเตอร์คลาส (Video Masterclasses & Performances)',
+        subtitle: 'คลังวิดีโอ YouTube สาธิตเทคนิคการบรรเลงเฟรนช์ฮอร์น พร้อมตัวเล่นวิดีโอฝังตัวในหน้าต่างพรีวิว'
+      },
+      research: {
+        title: '4. บทความวิจัยทางดนตรี (Research Articles)',
+        subtitle: 'งานวิจัยเชิงอะคูสติก จิตวิทยาการรับรู้เสียง และประวัติศาสตร์ดนตรีออร์เคสตรา พร้อมบทสรุปฉบับเต็ม'
+      },
+      players: {
+        title: '5. แกลเลอรีนักดนตรีเฟรนช์ฮอร์น (Featured Horn Players Gallery)',
+        subtitle: 'รวมภาพศิลปินและนักดนตรีเฟรนช์ฮอร์น คลิกที่การ์ดเพื่อขยายภาพ บันทึกชื่อ/ประวัติ และเปิดไฟล์ต้นฉบับบน Google Drive'
+      }
+    };
+
+    function getAllItems() {
+      return [
+        ...PORTAL_DATA.books,
+        ...PORTAL_DATA.etudes,
+        ...PORTAL_DATA.videos,
+        ...PORTAL_DATA.research,
+        ...PORTAL_DATA.players
+      ];
+    }
+
+    function matchesSearch(item, query) {
+      if (!query) return true;
+      const q = query.toLowerCase().trim();
+      if (item.category === 'players') {
+        const profile = getPlayerProfile(item);
+        const searchable = [
+          profile.name,
+          profile.role,
+          profile.era,
+          profile.bio,
+          item.fileName,
+          item.badge,
+          ...(item.tags || [])
+        ].join(' ').toLowerCase();
+        return searchable.includes(q);
+      }
+      const searchable = [
+        item.title,
+        item.englishTitle || '',
+        item.author || '',
+        item.summary || '',
+        item.abstract || '',
+        ...(item.tags || []),
+        ...(item.highlights || [])
+      ].join(' ').toLowerCase();
+      return searchable.includes(q);
+    }
+
+    // =========================================================================
+    // 4. UI INTERACTION HANDLERS
+    // =========================================================================
+    function switchCategory(category) {
+      currentCategory = category;
+
+      // Update active state of nav tabs
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === category;
+        const badge = btn.querySelector('.tab-badge');
+        if (isTarget) {
+          btn.classList.add('bg-navy-900', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+          if (badge) {
+            badge.classList.add('bg-brass-500', 'text-navy-950', 'font-bold');
+            badge.classList.remove('bg-slate-200', 'text-slate-700');
+          }
+        } else {
+          btn.classList.remove('bg-navy-900', 'text-white', 'shadow-xs');
+          btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'hover:text-navy-900');
+          if (badge) {
+            badge.classList.remove('bg-brass-500', 'text-navy-950', 'font-bold');
+            badge.classList.add('bg-slate-200', 'text-slate-700');
+          }
+        }
+      });
+
+      renderPortal();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const dInput = document.getElementById('desktopSearchInput');
+      const mInput = document.getElementById('mobileSearchInput');
+      if (dInput && dInput.value !== val) dInput.value = val;
+      if (mInput && mInput.value !== val) mInput.value = val;
+
+      const clearDesktop = document.getElementById('clearSearchDesktop');
+      const clearMobile = document.getElementById('clearSearchMobile');
+      if (val.trim().length > 0) {
+        clearDesktop?.classList.remove('hidden');
+        clearMobile?.classList.remove('hidden');
+      } else {
+        clearDesktop?.classList.add('hidden');
+        clearMobile?.classList.add('hidden');
+      }
+
+      renderPortal();
+    }
+
+    function clearSearch() {
+      handleSearch('');
+    }
+
+    function resetAllFilters() {
+      clearSearch();
+      switchCategory('all');
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const gridBtn = document.getElementById('viewGridBtn');
+      const listBtn = document.getElementById('viewListBtn');
+
+      if (mode === 'grid') {
+        gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-navy-900 shadow-xs transition-all';
+        listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-900 transition-all';
+      } else {
+        listBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white text-navy-900 shadow-xs transition-all';
+        gridBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-navy-900 transition-all';
+      }
+      renderPortal();
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 5. CARD RENDERING TEMPLATES
+    // =========================================================================
+    function renderStandardCard(item) {
+      const isResearch = item.category === 'research';
+      const isBook = item.category === 'books';
+      const iconName = isBook ? 'book-open' : (isResearch ? 'file-text' : 'music');
+      const accentBg = isResearch ? 'bg-navy-900 text-brass-400' : (isBook ? 'bg-brass-100 text-brass-600' : 'bg-navy-50 text-navy-800');
+
+      if (viewMode === 'list') {
+        return `
+          <article onclick="openItemModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 hover:border-brass-500/70 shadow-card hover:shadow-card-hover transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-start gap-4 flex-1">
+              <div class="w-11 h-11 rounded-xl ${accentBg} flex items-center justify-center shrink-0 mt-0.5 border border-brass-500/20">
+                <i data-lucide="${iconName}" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brass-50 text-brass-600 border border-brass-300/70">${item.badge}</span>
+                  <span class="text-xs text-slate-400">${item.author}</span>
+                </div>
+                <h4 class="font-display font-bold text-navy-900 group-hover:text-brass-600 transition-colors text-base sm:text-lg leading-snug">
+                  ${item.title}
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 line-clamp-2">${item.summary}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-end md:self-center">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-50 group-hover:bg-navy-900 text-navy-900 group-hover:text-white text-xs font-semibold transition-colors">
+                <i data-lucide="${isResearch ? 'book-open-check' : 'eye'}" class="w-3.5 h-3.5 text-brass-500"></i>
+                <span>${isResearch ? 'อ่านบทสรุปวิจัย' : 'ดูรายละเอียด'}</span>
+              </button>
+              <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-brass-500 text-navy-800 hover:text-brass-600 text-xs font-semibold transition-colors" title="เปิดใน Google Drive">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Drive</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article onclick="openItemModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 hover:border-brass-500/70 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Top Accent Bar -->
+            <div class="h-1.5 w-full ${isResearch ? 'brass-gradient' : 'bg-navy-900 group-hover:bg-brass-500'} transition-colors"></div>
+            
+            <div class="p-5 sm:p-6 space-y-3.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-brass-50 text-brass-600 border border-brass-300/60">
+                  <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                  <span>${item.badge}</span>
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">PDF / Drive</span>
+              </div>
+
+              <div>
+                <h4 class="font-display font-bold text-navy-900 group-hover:text-brass-600 transition-colors text-base sm:text-lg leading-snug">
+                  ${item.title}
+                </h4>
+                ${item.englishTitle ? `<p class="font-serif italic text-slate-500 text-sm mt-0.5">${item.englishTitle}</p>` : ''}
+                <p class="text-xs font-medium text-navy-700/80 mt-1.5">${item.author}</p>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                ${item.summary}
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${item.tags.slice(0, 4).map(tag => `
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-medium">#${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Card Footer Actions -->
+          <div class="px-5 sm:px-6 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 group-hover:text-brass-600 transition-colors">
+              <i data-lucide="${isResearch ? 'file-search' : 'eye'}" class="w-4 h-4 text-brass-500"></i>
+              <span>${isResearch ? 'อ่านบทสรุปงานวิจัย' : 'ดูรายละเอียด & พรีวิว'}</span>
+            </span>
+
+            <a 
+              href="${item.driveUrl}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              onclick="event.stopPropagation()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium transition-colors shadow-2xs"
+            >
+              <span>เปิด Google Drive</span>
+              <i data-lucide="external-link" class="w-3 h-3 text-brass-400"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderVideoCard(item) {
+      if (viewMode === 'list') {
+        return `
+          <article onclick="openItemModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl p-4 border border-slate-200/90 hover:border-brass-500/70 shadow-card hover:shadow-card-hover transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-4 flex-1">
+              <div class="relative w-36 sm:w-44 aspect-video rounded-xl overflow-hidden bg-navy-950 shrink-0 border border-slate-200">
+                <img src="${item.thumbnailUrl}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                <div class="absolute inset-0 bg-navy-950/35 flex items-center justify-center">
+                  <div class="w-9 h-9 rounded-full brass-gradient text-navy-950 flex items-center justify-center shadow-lg">
+                    <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${item.badge}</span>
+                <h4 class="font-display font-bold text-navy-900 group-hover:text-brass-600 transition-colors text-base">${item.title}</h4>
+                <p class="text-xs text-slate-500 line-clamp-2">${item.summary}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+              <button type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold">
+                <i data-lucide="play-circle" class="w-4 h-4 text-brass-400"></i>
+                <span>เล่นวิดีโอ</span>
+              </button>
+              <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-700 hover:border-brass-500">
+                <span>YouTube</span>
+                <i data-lucide="external-link" class="w-3 h-3"></i>
+              </a>
+            </div>
+          </article>
+        `;
+      }
+
+      return `
+        <article onclick="openItemModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 hover:border-brass-500/70 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Video Thumbnail with Play Overlay -->
+            <div class="relative aspect-video bg-navy-950 overflow-hidden">
+              <img 
+                src="${item.thumbnailUrl}" 
+                alt="${item.title}" 
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 opacity-95"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent flex items-center justify-center">
+                <div class="w-14 h-14 rounded-full brass-gradient text-navy-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform ring-4 ring-white/25">
+                  <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                </div>
+              </div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navy-950/85 text-brass-300 text-[11px] font-semibold backdrop-blur-xs border border-brass-400/30">
+                ${item.badge}
+              </span>
+              <span class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-mono">
+                ID: ${item.youtubeId}
+              </span>
+            </div>
+
+            <div class="p-5 space-y-2.5">
+              <h4 class="font-display font-bold text-navy-900 group-hover:text-brass-600 transition-colors text-base sm:text-lg leading-snug">
+                ${item.title}
+              </h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-2">
+                ${item.summary}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 group-hover:text-brass-600">
+              <i data-lucide="monitor-play" class="w-4 h-4 text-brass-500"></i>
+              <span>เล่นวิดีโอในหน้าต่าง Modal</span>
+            </span>
+
+            <a 
+              href="${item.youtubeUrl}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              onclick="event.stopPropagation()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors"
+            >
+              <span>YouTube</span>
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPlayerCard(item) {
+      const profile = getPlayerProfile(item);
+      // Google Drive direct thumbnail endpoint with graceful fallback SVG portrait
+      const driveThumbUrl = `https://drive.google.com/thumbnail?id=${item.fileId}&sz=w800`;
+
+      return `
+        <article onclick="openItemModal('${item.id}')" class="group cursor-pointer bg-white rounded-2xl border border-slate-200/90 hover:border-brass-500/70 shadow-card hover:shadow-card-hover transition-all duration-200 flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Portrait Photo Frame -->
+            <div class="relative aspect-[4/3] bg-navy-900 overflow-hidden">
+              <img 
+                src="${driveThumbUrl}" 
+                alt="${profile.name}" 
+                class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+                onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 300&quot;><defs><linearGradient id=&quot;g&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;><stop offset=&quot;0%&quot; stop-color=&quot;#0B162C&quot;/><stop offset=&quot;100%&quot; stop-color=&quot;#1D3566&quot;/></linearGradient></defs><rect width=&quot;400&quot; height=&quot;300&quot; fill=&quot;url(#g)&quot;/><circle cx=&quot;200&quot; cy=&quot;115&quot; r=&quot;44&quot; fill=&quot;#C59B27&quot; opacity=&quot;0.25&quot;/><circle cx=&quot;200&quot; cy=&quot;110&quot; r=&quot;26&quot; fill=&quot;#EAD07D&quot;/><path d=&quot;M135 235c0-38 29-62 65-62s65 24 65 62&quot; fill=&quot;#EAD07D&quot;/><text x=&quot;200&quot; y=&quot;272&quot; fill=&quot;#FAF3DC&quot; font-family=&quot;sans-serif&quot; font-size=&quot;13&quot; text-anchor=&quot;middle&quot;>${item.fileName}</text></svg>');"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/20 to-navy-950/25"></div>
+              
+              <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-navy-950/85 text-brass-300 text-[11px] font-semibold backdrop-blur-xs border border-brass-400/30 truncate">
+                  ${profile.era}
+                </span>
+                <span class="px-2 py-0.5 rounded-md bg-white/90 text-navy-900 text-[10px] font-mono font-semibold shadow-2xs shrink-0">
+                  ${item.fileName}
+                </span>
+              </div>
+
+              <div class="absolute bottom-3 left-4 right-4 text-white">
+                <p class="text-[11px] text-brass-300 font-medium line-clamp-1">${profile.role}</p>
+                <h4 class="font-display font-bold text-base sm:text-lg leading-snug line-clamp-1 mt-0.5">${profile.name}</h4>
+              </div>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-3">
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-4">
+                ${profile.bio}
+              </p>
+              <div class="flex flex-wrap gap-1.5">
+                ${(item.tags || []).slice(0, 3).map(tag => `
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-medium">#${tag}</span>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-4 sm:px-5 py-3 bg-slate-50/80 border-t border-slate-100 flex items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 group-hover:text-brass-600">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-brass-500"></i>
+              <span>ประวัติเต็ม / แก้ไขบันทึก</span>
+            </span>
+
+            <a 
+              href="${item.driveUrl}" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              onclick="event.stopPropagation()"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-medium transition-colors"
+            >
+              <span>ภาพต้นฉบับ</span>
+              <i data-lucide="external-link" class="w-3 h-3 text-brass-400"></i>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 6. MAIN PORTAL RENDER ENGINE
+    // =========================================================================
+    function renderPortal() {
+      const container = document.getElementById('portalContent');
+      const emptyState = document.getElementById('emptyState');
+      const sectionTitle = document.getElementById('sectionTitle');
+      const sectionSubtitle = document.getElementById('sectionSubtitle');
+      const resultCountBadge = document.getElementById('resultCountBadge');
+      const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+      const meta = CATEGORY_META[currentCategory] || CATEGORY_META.all;
+      sectionTitle.textContent = meta.title;
+      sectionSubtitle.textContent = meta.subtitle;
+
+      if (currentCategory !== 'all' || searchQuery.trim() !== '') {
+        resetFilterBtn.classList.remove('hidden');
+        resetFilterBtn.classList.add('inline-flex');
+      } else {
+        resetFilterBtn.classList.add('hidden');
+        resetFilterBtn.classList.remove('inline-flex');
+      }
+
+      const categoriesToRender = currentCategory === 'all'
+        ? ['books', 'etudes', 'videos', 'research', 'players']
+        : [currentCategory];
+
+      let totalMatched = 0;
+      let htmlParts = [];
+
+      categoriesToRender.forEach(catKey => {
+        const filteredItems = PORTAL_DATA[catKey].filter(item => matchesSearch(item, searchQuery));
+        totalMatched += filteredItems.length;
+
+        if (filteredItems.length === 0) return;
+
+        const gridClasses = viewMode === 'grid'
+          ? (catKey === 'players'
+              ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'
+              : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6')
+          : 'flex flex-col gap-3.5';
+
+        const cardsHtml = filteredItems.map(item => {
+          if (catKey === 'videos') return renderVideoCard(item);
+          if (catKey === 'players') return renderPlayerCard(item);
+          return renderStandardCard(item);
+        }).join('');
+
+        // Show section sub-header when viewing 'all'
+        const sectionHeader = currentCategory === 'all' ? `
+          <div class="flex items-center justify-between gap-4 mb-5">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-7 rounded-full brass-gradient"></span>
+              <div>
+                <h4 class="font-display text-lg sm:text-xl font-bold text-navy-900">${CATEGORY_META[catKey].title}</h4>
+                <p class="text-xs text-slate-500 hidden sm:block">${CATEGORY_META[catKey].subtitle}</p>
+              </div>
+            </div>
+            <button onclick="switchCategory('${catKey}')" class="text-xs font-semibold text-brass-600 hover:text-navy-900 inline-flex items-center gap-1 shrink-0 transition-colors">
+              <span>ดูเฉพาะหมวดนี้ (${filteredItems.length})</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        ` : '';
+
+        htmlParts.push(`
+          <section class="animate-fade-in">
+            ${sectionHeader}
+            <div class="${gridClasses}">
+              ${cardsHtml}
+            </div>
+          </section>
+        `);
+      });
+
+      resultCountBadge.textContent = `${totalMatched} รายการ`;
+
+      if (totalMatched === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+        container.innerHTML = htmlParts.join('');
+      }
+
+      // Re-initialize Lucide icons for newly rendered DOM nodes
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 7. MODAL ENGINE (Books, Etudes, YouTube Player, Research Reader, Players)
+    // =========================================================================
+    function openVercelGuideModal() {
+      const modal = document.getElementById('detailModal');
+      const badgeRow = document.getElementById('modalBadgeRow');
+      const titleEl = document.getElementById('modalTitle');
+      const subtitleEl = document.getElementById('modalSubtitle');
+      const bodyEl = document.getElementById('modalBody');
+      const footerEl = document.getElementById('modalFooter');
+
+      badgeRow.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brass-500 text-navy-950">Vercel Static Deployment</span>
+        <span class="text-xs text-slate-300">Single-File HTML Ready (index.html)</span>
+      `;
+
+      titleEl.textContent = 'คู่มือการนำไฟล์ index.html ขึ้นเว็บไซต์ Vercel (*.vercel.app)';
+      subtitleEl.textContent = 'เว็บนี้ทำงานบนหน้าต่างพรีวิวอิสระ คุณสามารถนำไฟล์ index.html ไปเผยแพร่บน Vercel ได้ทันทีตามขั้นตอนด้านล่าง';
+
+      bodyEl.innerHTML = `
+        <div class="bg-amber-50/90 border border-amber-300/80 rounded-2xl p-4 text-xs sm:text-sm text-amber-950 flex items-start gap-3">
+          <i data-lucide="info" class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"></i>
+          <div class="space-y-1 leading-relaxed">
+            <p class="font-semibold">หมายเหตุสำคัญเกี่ยวกับการเผยแพร่บน Vercel:</p>
+            <p>หน้าพรีวิวนี้แสดงผลในสภาพแวดล้อมแบบสแตนด์อโลน (Standalone Preview) และไม่ได้อัปโหลดไปยังโดเมน <code class="px-1.5 py-0.5 rounded bg-white border border-amber-200 font-mono text-xs">*.vercel.app</code> โดยตรง คุณสามารถนำไฟล์ <code class="px-1.5 py-0.5 rounded bg-white border border-amber-200 font-mono text-xs">index.html</code> ไฟล์เดียวไป Deploy บน Vercel ได้โดยไม่ต้องตั้งค่า Build Tool เพิ่มเติม</p>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+            <i data-lucide="list-ordered" class="w-4 h-4 text-brass-600"></i>
+            <span>วิธีที่ 1: เผยแพร่ผ่าน GitHub + Vercel Dashboard (แนะนำ)</span>
+          </h4>
+          <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-brass-300 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <span>บันทึกโค้ดทั้งหมดลงในไฟล์ชื่อ <strong class="text-navy-900 font-mono">index.html</strong> ในโฟลเดอร์โปรเจกต์ใหม่ของคุณ</span>
+            </li>
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-brass-300 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <span>สร้าง Repository บน GitHub แล้วอัปโหลดไฟล์ <strong class="text-navy-900 font-mono">index.html</strong> ไว้ที่ Root ของ Repository</span>
+            </li>
+            <li class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-navy-900 text-brass-300 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <span>เข้าสู่ระบบ <strong class="text-navy-900">vercel.com</strong> → คลิก <strong>Add New... → Project</strong> → เลือก Repository ของคุณ แล้วคลิก <strong>Deploy</strong> (ปล่อยค่า Build Command และ Output Directory เป็นค่าเริ่มต้น/ว่าง)</span>
+            </li>
+          </ol>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4 text-brass-600"></i>
+            <span>วิธีที่ 2: เผยแพร่ด่วนผ่าน Vercel CLI</span>
+          </h4>
+          <div class="rounded-2xl bg-navy-950 text-slate-100 p-4 font-mono text-xs overflow-x-auto space-y-1.5 border border-navy-800">
+            <div class="text-slate-400"># 1. เข้าไปที่โฟลเดอร์ที่มีไฟล์ index.html</div>
+            <div>cd pongsapak-horn-portal</div>
+            <div class="text-slate-400 pt-1"># 2. ติดตั้งหรือรัน Vercel CLI แล้ว Deploy แบบ Production</div>
+            <div>npx vercel --prod</div>
+          </div>
+        </div>
+      `;
+
+      footerEl.innerHTML = `
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+          ปิดหน้าต่างคู่มือ
+        </button>
+        <a href="https://vercel.com/new" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+          <i data-lucide="rocket" class="w-4 h-4 text-brass-400"></i>
+          <span>ไปที่หน้าสร้างโปรเจกต์ Vercel</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5 text-brass-400"></i>
+        </a>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function openItemModal(itemId) {
+      const item = getAllItems().find(i => i.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('detailModal');
+      const badgeRow = document.getElementById('modalBadgeRow');
+      const titleEl = document.getElementById('modalTitle');
+      const subtitleEl = document.getElementById('modalSubtitle');
+      const bodyEl = document.getElementById('modalBody');
+      const footerEl = document.getElementById('modalFooter');
+
+      // Reset modal content
+      badgeRow.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-brass-500 text-navy-950">${item.badge}</span>
+        <span class="text-xs text-slate-300">${item.categoryLabel}</span>
+      `;
+
+      if (item.category === 'videos') {
+        titleEl.textContent = item.title;
+        subtitleEl.textContent = `${item.author} • YouTube ID: ${item.youtubeId}`;
+
+        bodyEl.innerHTML = `
+          <!-- Embedded Responsive YouTube Player -->
+          <div class="rounded-2xl overflow-hidden bg-black shadow-lg border border-slate-200 aspect-video w-full">
+            <iframe 
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/${item.youtubeId}?autoplay=1&rel=0" 
+              title="${item.title}"
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3">
+            <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="info" class="w-4 h-4 text-brass-600"></i>
+              <span>รายละเอียดวิดีโอสาธิตและแนวทางการศึกษา</span>
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${item.summary}</p>
+            <ul class="space-y-2 pt-1">
+              ${item.highlights.map(h => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-brass-600 shrink-0 mt-0.5"></i>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+
+        footerEl.innerHTML = `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+            ปิดหน้าต่างวิดีโอ
+          </button>
+          <a href="${item.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="youtube" class="w-4 h-4"></i>
+            <span>เปิดดูบน YouTube โดยตรง</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        `;
+      } else if (item.category === 'research') {
+        titleEl.textContent = item.title;
+        subtitleEl.textContent = `${item.englishTitle} — ${item.author}`;
+
+        bodyEl.innerHTML = `
+          <!-- Abstract Section -->
+          <div class="bg-navy-50/70 rounded-2xl p-5 border border-navy-700/15 space-y-2.5">
+            <div class="flex items-center gap-2 text-navy-900 font-display font-bold text-sm sm:text-base">
+              <i data-lucide="book-open-text" class="w-4 h-4 text-brass-600"></i>
+              <span>บทคัดย่อ (Abstract)</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${item.abstract}</p>
+          </div>
+
+          <!-- Key Findings Section -->
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="sparkles" class="w-4 h-4 text-brass-600"></i>
+              <span>ข้อค้นพบสำคัญ (Key Findings)</span>
+            </h4>
+            <div class="grid grid-cols-1 gap-2.5">
+              ${item.keyFindings.map((finding, idx) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+                  <span class="w-6 h-6 rounded-lg navy-gradient text-brass-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${finding}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Analytical Comparison Table -->
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="table" class="w-4 h-4 text-brass-600"></i>
+              <span>ตารางวิเคราะห์เปรียบเทียบเชิงวิชาการ</span>
+            </h4>
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-2xs">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-navy-900 text-white">
+                    ${item.comparisonTable.headers.map(h => `
+                      <th class="py-3 px-4 font-display font-semibold border-b border-navy-700">${h}</th>
+                    `).join('')}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  ${item.comparisonTable.rows.map((row, rIdx) => `
+                    <tr class="${rIdx % 2 === 1 ? 'bg-slate-50/70' : ''}">
+                      ${row.map((cell, cIdx) => `
+                        <td class="py-3 px-4 ${cIdx === 0 ? 'font-semibold text-navy-900' : 'text-slate-700'} align-top">${cell}</td>
+                      `).join('')}
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+
+        footerEl.innerHTML = `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+            ปิดหน้าต่างบทความ
+          </button>
+          <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="file-text" class="w-4 h-4 text-brass-400"></i>
+            <span>เปิดอ่านฉบับเต็มใน Google Drive</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-brass-400"></i>
+          </a>
+        `;
+      } else if (item.category === 'players') {
+        const profile = getPlayerProfile(item);
+        const driveThumbLarge = `https://drive.google.com/thumbnail?id=${item.fileId}&sz=w1200`;
+
+        titleEl.textContent = profile.name;
+        subtitleEl.textContent = `${profile.era} • ไฟล์ต้นฉบับ: ${item.fileName}`;
+
+        bodyEl.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+            <!-- Large Expanded Image & Biography Summary -->
+            <div class="md:col-span-6 space-y-4">
+              <div class="rounded-2xl overflow-hidden bg-navy-950 border border-slate-200 shadow-md">
+                <img 
+                  src="${driveThumbLarge}" 
+                  alt="${profile.name}" 
+                  class="w-full h-auto max-h-[380px] object-contain mx-auto"
+                  onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 400 320&quot;><rect width=&quot;400&quot; height=&quot;320&quot; fill=&quot;#0B162C&quot;/><circle cx=&quot;200&quot; cy=&quot;120&quot; r=&quot;32&quot; fill=&quot;#EAD07D&quot;/><path d=&quot;M125 255c0-42 33-68 75-68s75 26 75 68&quot; fill=&quot;#EAD07D&quot;/><text x=&quot;200&quot; y=&quot;292&quot; fill=&quot;#FAF3DC&quot; font-family=&quot;sans-serif&quot; font-size=&quot;14&quot; text-anchor=&quot;middle&quot;>${item.fileName} (เปิดดูภาพเต็มผ่าน Google Drive)</text></svg>');"
+                />
+                <div class="px-4 py-2.5 bg-navy-900 text-xs text-slate-300 flex items-center justify-between">
+                  <span>ไฟล์: ${item.fileName}</span>
+                  <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="text-brass-300 hover:underline inline-flex items-center gap-1">
+                    <span>ขยายเต็มจอใน Drive</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                  </a>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-navy-50/70 border border-navy-700/10 space-y-1.5">
+                <div class="text-xs font-semibold text-brass-600">${profile.era}</div>
+                <div class="text-xs sm:text-sm font-bold text-navy-900">${profile.role}</div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1">${profile.bio}</p>
+              </div>
+            </div>
+
+            <!-- Editable Musician Profile Form -->
+            <div class="md:col-span-6 space-y-4 bg-slate-50 p-5 rounded-2xl border border-slate-200">
+              <div class="flex items-center justify-between">
+                <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+                  <i data-lucide="user-pen" class="w-4 h-4 text-brass-600"></i>
+                  <span>แก้ไขหรือบันทึกข้อมูลนักดนตรีเพิ่มเติม</span>
+                </h4>
+                <span class="text-[11px] text-slate-400">บันทึกอัตโนมัติ</span>
+              </div>
+
+              <form id="playerProfileForm" onsubmit="event.preventDefault(); savePlayerProfile('${item.id}', document.getElementById('editPlayerName').value, document.getElementById('editPlayerRole').value, document.getElementById('editPlayerEra').value, document.getElementById('editPlayerBio').value);" class="space-y-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-navy-800 mb-1">ชื่อ-นามสกุล ศิลปิน / นักดนตรี</label>
+                  <input 
+                    type="text" 
+                    id="editPlayerName" 
+                    value="${profile.name.replace(/"/g, '&quot;')}" 
+                    required
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-brass-500 focus:ring-2 focus:ring-brass-500/20 text-sm text-navy-900 outline-hidden"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-navy-800 mb-1">ยุคสมัย / ปีเกิด-ปีเสียชีวิต / สังกัดหลัก</label>
+                  <input 
+                    type="text" 
+                    id="editPlayerEra" 
+                    value="${profile.era.replace(/"/g, '&quot;')}" 
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-brass-500 focus:ring-2 focus:ring-brass-500/20 text-sm text-navy-900 outline-hidden"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-navy-800 mb-1">ตำแหน่ง / สังกัดวงออร์เคสตรา / สถาบัน</label>
+                  <input 
+                    type="text" 
+                    id="editPlayerRole" 
+                    value="${profile.role.replace(/"/g, '&quot;')}" 
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-brass-500 focus:ring-2 focus:ring-brass-500/20 text-sm text-navy-900 outline-hidden"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-navy-800 mb-1">ประวัติโดยย่อ (ไทย / อังกฤษ)</label>
+                  <textarea 
+                    id="editPlayerBio" 
+                    rows="5" 
+                    class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-brass-500 focus:ring-2 focus:ring-brass-500/20 text-sm text-navy-900 outline-hidden leading-relaxed"
+                  >${profile.bio}</textarea>
+                </div>
+
+                <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl brass-gradient text-navy-950 font-display font-bold text-xs sm:text-sm shadow-sm hover:opacity-95 transition-opacity">
+                  <i data-lucide="save" class="w-4 h-4"></i>
+                  <span>บันทึกการเปลี่ยนแปลง</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        `;
+
+        footerEl.innerHTML = `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+            ปิดหน้าต่าง
+          </button>
+          <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="image" class="w-4 h-4 text-brass-400"></i>
+            <span>เปิดดูไฟล์ภาพต้นฉบับบน Google Drive</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-brass-400"></i>
+          </a>
+        `;
+      } else {
+        // Books & Etudes Modal
+        titleEl.textContent = item.title;
+        subtitleEl.textContent = item.author;
+
+        bodyEl.innerHTML = `
+          <div class="bg-brass-50/70 rounded-2xl p-5 border border-brass-300/60 space-y-2">
+            <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-brass-600"></i>
+              <span>บทสรุปเนื้อหาและวัตถุประสงค์การเรียนรู้</span>
+            </h4>
+            <p class="text-sm text-slate-700 leading-relaxed">${item.summary}</p>
+          </div>
+
+          <div class="space-y-3">
+            <h4 class="font-display font-bold text-navy-900 text-sm sm:text-base flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-brass-600"></i>
+              <span>หัวข้อสำคัญและแนวทางการฝึกปฏิบัติ</span>
+            </h4>
+            <div class="space-y-2.5">
+              ${item.highlights.map((hl, idx) => `
+                <div class="flex items-start gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <span class="w-6 h-6 rounded-full bg-navy-900 text-brass-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                  <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${hl}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-semibold text-slate-500">คำสำคัญ:</span>
+            ${item.tags.map(t => `<span class="px-2.5 py-1 rounded-lg bg-navy-50 text-navy-800 text-xs font-medium border border-navy-700/10">#${t}</span>`).join('')}
+          </div>
+        `;
+
+        footerEl.innerHTML = `
+          <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs sm:text-sm font-medium transition-colors">
+            ปิดหน้าต่างพรีวิว
+          </button>
+          <a href="${item.driveUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition-colors">
+            <i data-lucide="file-down" class="w-4 h-4 text-brass-400"></i>
+            <span>เปิดดู / ดาวน์โหลดไฟล์จาก Google Drive</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-brass-400"></i>
+          </a>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      const bodyEl = document.getElementById('modalBody');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      // Clear body to stop embedded YouTube playback immediately upon close
+      bodyEl.innerHTML = '';
+    }
+
+    function closeModalOnBackdrop(event) {
+      if (event.target.id === 'detailModal') {
+        closeModal();
+      }
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // =========================================================================
+    // 8. INITIALIZE APPLICATION ON LOAD
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      switchCategory('all');
+    });
+  </script>
+</body>
+</html>
